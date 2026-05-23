@@ -1,0 +1,17 @@
+groups:
+  - name: cloudera_alerts
+    rules:
+      - alert: HDFSDataNodeDown
+        expr: hdfs_datanode_up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HDFS DataNode down"
+      - alert: YARNResourceManagerDown
+        expr: yarn_resourcemanager_up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "YARN ResourceManager down"
